@@ -1,21 +1,44 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { profile } from "../data/profile";
+
+const mapSrc =
+  "https://maps.google.com/maps?q=King%20Abdullah%20University%20of%20Science%20and%20Technology%2C%20Thuwal&t=&z=15&ie=UTF8&hl=en&iwloc=&output=embed";
 ---
 
 <BaseLayout
   title={`Contact - ${profile.name}`}
-  description="Contact information."
+  description="Lab location and contact information."
 >
   <h1>Contact</h1>
-  <p>
-    I am happy to hear from you, whether it is about research, potential collaborations, or just to
-    connect. The best way to reach me is by email.
-  </p>
 
-  <p class="contact-email">
-    <strong>Email:</strong>
-    {" "}
-    <a href={`mailto:${profile.email}`}>{profile.email}</a>
-  </p>
+  <div class="contact-grid">
+    <div class="contact-map">
+      <iframe
+        title="Map of King Abdullah University of Science and Technology"
+        src={mapSrc}
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+      ></iframe>
+    </div>
+
+    <div class="contact-info">
+      <h2 class="contact-subtitle">Lab Location</h2>
+      <p>
+        Mechanics of Composites for Energy and Mobility (MCEM) Lab<br />
+        Building 4 – Seaside – Level 2<br />
+        King Abdullah University of Science and Technology (KAUST)<br />
+        Thuwal, Kingdom of Saudi Arabia
+      </p>
+
+      <h2 class="contact-subtitle">Contact</h2>
+      <p>
+        {profile.name}<br />
+        Postdoctoral Fellow, MCEM Lab<br />
+        Office: 2217-WS012<br />
+        Email:{" "}
+        <a href={`mailto:${profile.email}`}>{profile.email}</a>
+      </p>
+    </div>
+  </div>
 </BaseLayout>
