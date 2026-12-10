@@ -1,52 +1,244 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import { profile } from "../data/profile";
+import MarketingLayout from "../layouts/MarketingLayout.astro";
+import SiteNav from "../components/SiteNav.astro";
 
-const affiliations = [
+const pillars = [
   {
-    name: "KAUST",
-    href: "https://www.kaust.edu.sa/",
-    logo: "/images/logos/kaust.png",
+    number: "01",
+    title: "Intelligent Multiphysics Sensing",
+    body:
+      "Hardware and sensors capturing mechanical, electromagnetic, acoustic, thermal, and environmental responses. Combining modalities gives a richer picture of processes and material behavior.",
   },
   {
-    name: "The British University in Egypt",
-    href: "https://www.bue.edu.eg/",
-    logo: "/images/logos/bue.png",
+    number: "02",
+    title: "Distributed Edge Intelligence",
+    body:
+      "Embedded AI and distributed computing that process measurements locally, coordinate compute, detect abnormal behavior, and extract information in real time. Efficient, scalable, and works with limited connectivity and compute.",
   },
   {
-    name: "Cairo University",
-    href: "https://cu.edu.eg/",
-    logo: "/images/logos/cairo.png",
-    larger: true,
+    number: "03",
+    title: "Physics-Informed AI and Digital Twins",
+    body:
+      "Physical laws, computational models, measurements, and ML combined into digital representations of assets that update condition estimates, quantify uncertainty, predict degradation, and support maintenance and operational decisions.",
   },
+];
+
+const industries = [
+  "Advanced manufacturing",
+  "Aerospace",
+  "Energy",
+  "Oil and gas",
+  "Industrial machinery",
+  "Composite materials",
+  "Critical infrastructure",
+];
+
+const philosophy = [
+  "Measure intelligently.",
+  "Understand physically.",
+  "Predict autonomously.",
 ];
 ---
 
-<BaseLayout title={profile.name} showCover={true}>
-  <h1>About Me</h1>
-  <p>{profile.about}</p>
-  <p>My research interests include:</p>
-  <ul>
-    {profile.interests.map((item) => <li>{item}</li>)}
-  </ul>
+<MarketingLayout>
+  <div id="top" class="page">
+    <SiteNav />
 
-  <h2>My Bio</h2>
-  {profile.bio.split("\n\n").map((paragraph) => <p>{paragraph}</p>)}
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-brand">
+        <div class="hero-atmosphere" aria-hidden="true">
+          <div class="hero-grid"></div>
+          <div class="hero-glow hero-glow--a"></div>
+          <div class="hero-glow hero-glow--b"></div>
+        </div>
+        <div class="hero-inner">
+          <p class="hero-kicker reveal">Deep technology</p>
+          <h1 id="hero-brand" class="hero-brand reveal">
+            Intelligent Physical Systems
+          </h1>
+          <p class="hero-tagline reveal">
+            Making the Physical World Intelligent Through Physics and AI
+          </p>
+          <p class="hero-philosophy reveal" aria-label="Philosophy">
+            {
+              philosophy.map((line, index) => (
+                <span style={`--i: ${index}`}>{line}</span>
+              ))
+            }
+          </p>
+          <div class="hero-actions reveal">
+            <a class="btn btn-primary" href="#pillars">Explore our technology</a>
+            <a class="btn btn-secondary" href="#contact">Get in touch</a>
+          </div>
+        </div>
+      </section>
 
-  <div class="logo-row">
-    {
-      affiliations.map((item) => (
-        <a
-          class:list={["logo-link", item.larger && "logo-link--larger"]}
-          href={item.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={item.name}
-        >
-          <img src={item.logo} alt={item.name} loading="lazy" />
-        </a>
-      ))
-    }
+      <section id="overview" class="section section-overview" aria-labelledby="overview-heading">
+        <div class="section-inner narrow">
+          <p class="section-label reveal">Company</p>
+          <h2 id="overview-heading" class="section-title reveal">
+            Sensing, physics, and AI as one platform
+          </h2>
+          <p class="section-lead reveal">
+            Deep-technology company developing intelligent sensing and AI
+            platforms that let industrial systems understand, monitor, and
+            predict their own physical behavior. Combines multiphysics sensing,
+            embedded AI, distributed edge computing, and physics-informed
+            digital twins.
+          </p>
+        </div>
+      </section>
+
+      <section id="pillars" class="section section-pillars" aria-labelledby="pillars-heading">
+        <div class="section-inner">
+          <div class="section-intro">
+            <p class="section-label reveal">Technology</p>
+            <h2 id="pillars-heading" class="section-title reveal">
+              Three technology pillars
+            </h2>
+            <p class="section-lead reveal">
+              Hardware, edge intelligence, and physics-grounded models working
+              together—not as separate stacks.
+            </p>
+          </div>
+          <ol class="pillar-list">
+            {
+              pillars.map((pillar) => (
+                <li class="pillar reveal">
+                  <span class="pillar-number" aria-hidden="true">
+                    {pillar.number}
+                  </span>
+                  <div class="pillar-body">
+                    <h3>{pillar.title}</h3>
+                    <p>{pillar.body}</p>
+                  </div>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+      </section>
+
+      <section id="mission" class="section section-mission" aria-labelledby="mission-heading">
+        <div class="section-inner mission-grid">
+          <article class="mission-block reveal">
+            <p class="section-label">Mission</p>
+            <h2 id="mission-heading">Why we build</h2>
+            <p>
+              Make physical systems intelligent by integrating advanced sensing,
+              physics, and AI, so industries can understand, predict, and
+              optimize the assets and materials they depend on.
+            </p>
+          </article>
+          <article class="mission-block reveal">
+            <p class="section-label">Vision</p>
+            <h2>Where we are headed</h2>
+            <p>
+              Become a global technology leader in intelligent physical systems,
+              providing hardware, algorithms, and computational infrastructure
+              that connect physical assets with intelligent digital
+              environments.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="industries" class="section section-industries" aria-labelledby="industries-heading">
+        <div class="section-inner">
+          <div class="section-intro">
+            <p class="section-label reveal">Focus</p>
+            <h2 id="industries-heading" class="section-title reveal">
+              Target industries
+            </h2>
+            <p class="section-lead reveal">
+              Built for environments where physical behavior, reliability, and
+              operational insight matter.
+            </p>
+          </div>
+          <ul class="industry-list">
+            {
+              industries.map((industry) => (
+                <li class="reveal">{industry}</li>
+              ))
+            }
+          </ul>
+        </div>
+      </section>
+
+      <section id="difference" class="section section-difference" aria-labelledby="difference-heading">
+        <div class="section-inner narrow">
+          <p class="section-label reveal">Differentiation</p>
+          <h2 id="difference-heading" class="section-title reveal">
+            What makes us different
+          </h2>
+          <p class="section-lead reveal">
+            Integration of three capabilities usually developed independently:
+            proprietary physical sensing, intelligent distributed computing, and
+            physics-grounded AI. Systems interpret physical behavior, anticipate
+            changes, and support informed decisions rather than just measuring.
+          </p>
+        </div>
+      </section>
+
+      <section id="contact" class="section section-contact" aria-labelledby="contact-heading">
+        <div class="section-inner contact-panel reveal">
+          <p class="section-label">Contact</p>
+          <h2 id="contact-heading">Start a conversation</h2>
+          <p>
+            Interested in intelligent sensing, edge AI, or physics-informed
+            digital twins for your systems? Reach out—we will share contact
+            details here soon.
+          </p>
+          <p class="btn btn-primary contact-cta" aria-disabled="true">
+            Contact channels coming soon
+          </p>
+          <p class="contact-note">
+            This is a placeholder CTA for the first draft. Official contact
+            details will be published here.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p>
+          © {new Date().getFullYear()} Intelligent Physical Systems. Making the
+          Physical World Intelligent Through Physics and AI.
+        </p>
+      </div>
+    </footer>
   </div>
-</BaseLayout>
+</MarketingLayout>
 
+<script>
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reveals = document.querySelectorAll(".reveal");
+
+  if (reduceMotion) {
+    reveals.forEach((el) => el.classList.add("is-visible"));
+  } else {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -6% 0px" },
+    );
+
+    reveals.forEach((el) => {
+      const top = el.getBoundingClientRect().top;
+      if (top < window.innerHeight * 0.92) {
+        el.classList.add("is-visible");
+      } else {
+        observer.observe(el);
+      }
+    });
+  }
+
+  document.documentElement.classList.add("js-ready");
+</script>
