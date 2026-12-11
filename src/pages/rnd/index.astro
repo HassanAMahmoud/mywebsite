@@ -1,0 +1,88 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { profile } from "../../data/profile";
+import { rndProjects } from "../../data/rnd";
+---
+
+<BaseLayout
+  title={`R&D - ${profile.name}`}
+  description="Applied research and development in renewable energy systems and composite manufacturing."
+>
+  <header class="rnd-intro">
+    <h1>R&D</h1>
+    <p>
+      Applied projects in renewable energy and composite manufacturing—from
+      analysis and layup design to shop-floor fabrication and field testing.
+    </p>
+  </header>
+
+  <div class="rnd-projects">
+    {
+      rndProjects.map((project, index) => (
+        <article
+          class:list={["rnd-project", index % 2 === 1 && "rnd-project--alt"]}
+          id={project.slug}
+        >
+          <figure class="rnd-hero">
+            <img
+              src={project.image}
+              alt={project.title}
+              loading={index === 0 ? "eager" : "lazy"}
+              style={
+                project.imagePosition
+                  ? `object-position: ${project.imagePosition}`
+                  : undefined
+              }
+            />
+          </figure>
+
+          <div class="rnd-body">
+            <p class="rnd-meta">
+              {[project.year, project.org].filter(Boolean).join(" · ")}
+            </p>
+            <h2>{project.title}</h2>
+            <p class="rnd-summary">{project.summary}</p>
+
+            {project.highlights && project.highlights.length > 0 && (
+              <ul class="rnd-highlights">
+                {project.highlights.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            )}
+
+            {project.process && project.process.length > 0 && (
+              <div
+                class:list={[
+                  "rnd-process",
+                  project.process.length >= 3 && "rnd-process--triple",
+                ]}
+              >
+                {project.process.map((figure) => (
+                  <figure>
+                    <div class="rnd-process-frame">
+                      <img
+                        src={figure.src}
+                        alt={figure.caption ?? project.title}
+                        loading="lazy"
+                      />
+                    </div>
+                    {figure.caption && <figcaption>{figure.caption}</figcaption>}
+                  </figure>
+                ))}
+              </div>
+            )}
+
+            {project.tags && project.tags.length > 0 && (
+              <div class="tags">
+                {project.tags.map((tag) => (
+                  <span class="tag">{tag}</span>
+                ))}
+              </div>
+            )}
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</BaseLayout>

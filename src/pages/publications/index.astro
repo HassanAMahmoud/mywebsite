@@ -4,6 +4,7 @@ import PubCard from "../../components/PubCard.astro";
 import { profile } from "../../data/profile";
 import {
   journalPublications,
+  underReview,
   proceedings,
   patents,
   talksAndPosters,
@@ -31,6 +32,12 @@ const categories = [
     years: groupByYear(journalPublications),
   },
   {
+    id: "under-review",
+    count: underReview.length,
+    label: "Under review",
+    years: groupByYear(underReview),
+  },
+  {
     id: "proceedings",
     count: proceedings.length,
     label: "Conference proceedings",
@@ -53,7 +60,7 @@ const categories = [
 
 <BaseLayout
   title={`Publications - ${profile.name}`}
-  description="Journal papers, conference proceedings, patents, talks and posters."
+  description="Journal papers, under review, conference proceedings, patents, talks and posters."
 >
   <div class="pub-stats" role="tablist" aria-label="Publication categories">
     {

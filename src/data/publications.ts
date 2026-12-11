@@ -26,6 +26,16 @@ export const journalPublications: Publication[] = [
     image: "/images/pubs/e-tattoo-wireless-sna.jpg",
   },
   {
+    authors:
+      "M. S. Ibrahim, S. Ye, H. A. Mahmoud, H. B. Seresht, M. Y. Bayoumy, G. Lubineau, W. R. Wagner, Y. Chun",
+    title:
+      "Arterial Pulsation Driven In-Situ Surface Maintenance System Using Thin Piezoelectric Layer to Reduce Thrombotic Deposition in Endovascular Devices",
+    venue: "ACS Applied Materials & Interfaces (accepted, in press)",
+    year: "2026",
+    status: "published",
+    image: "/images/pubs/arterial-pulsation-piezo-stent.jpg",
+  },
+  {
     authors: "N. Divakaran, Y. Kara, H. A. Mahmoud, E. Hill, G. Lubineau",
     title:
       "Frequency-Tunable Piezocapacitive PDMS/MWCNT Nanocomposite Stretchable Sensors for Sign Language Recognition",
@@ -160,45 +170,29 @@ export const journalPublications: Publication[] = [
 
 export const underReview: Publication[] = [
   {
-    authors:
-      "R. Zhagypar, O. Khalifa, H. A. Mahmoud, A. Rongoni, N. Kouzayha, G. Lubineau, A. Alloum, W. Doré, T. Y. Al-Naffouri",
-    title:
-      "When Meaning Controls the Network: Event-Driven Semantic Communication at the Edge",
-    venue: "Under review — IEEE ComSoc Student Competition",
-    year: "2025",
-    status: "under-review",
-  },
-  {
-    authors: "N. Divakaran, Y. Kara, H. A. Mahmoud, E. Hill, G. Lubineau",
-    title:
-      "Development of a Wearable and Sensitive PDMS-based Capacitive Strain Sensor for Sign Language Recognition",
-    venue: "Under review",
-    year: "2025",
-    status: "under-review",
-  },
-  {
-    authors:
-      "M. S. Ibrahim, S. Ye, H. A. Mahmoud, H. B. Seresht, M. Y. Bayoumy, G. Lubineau, W. R. Wagner, Y. Chun",
-    title:
-      "A Novel Arterial Pulsation Driven In-Situ Surface Maintenance System Using Thin Piezoelectric Layer to Enhance Hemocompatibility in Endovascular Devices",
-    venue: "Under review",
-    year: "2025",
-    status: "under-review",
-  },
-  {
     authors: "H. A. Mahmoud, H. E. Rekik, G. Lubineau",
     title:
-      "Enhancing Linearity in Printed Capacitive Strain Sensors using Variable Spacing Interdigitated Electrodes",
+      "Leveraging Signal Spatial Attenuation for Tunable Linearity and Sensitivity in Printed Capacitive Strain Sensors",
     venue: "Under review",
-    year: "2025",
+    year: "2026",
     status: "under-review",
   },
   {
-    authors: "Y. Shi, H. A. Mahmoud, X. Li, P. Hu, A. H. Seno, G. Lubineau",
+    authors:
+      "A. M. Abdou, H. A. Mahmoud, M. Kattoah, N. Wehbe, V. E. Musteata, Y. Zhang, M. A. Alrefae, S. T. Thoroddsen, G. Lubineau",
     title:
-      "Printable Multifunctional Interface Enabling Wireless Self Diagnosis: A Pathway Toward Smart Structures",
+      "Water-Mediated Processing Enables Robust Parahydrophobic Laser-Induced Graphene",
     venue: "Under review",
-    year: "2025",
+    year: "2026",
+    status: "under-review",
+  },
+  {
+    authors:
+      "R. Zhagypar, O. Khalifa, H. A. Mahmoud, G. Lubineau, T. Al-Naffouri",
+    title:
+      "When Meaning Controls the Network: Event-Driven Semantic Communication at the Edge",
+    venue: "Under review",
+    year: "2026",
     status: "under-review",
   },
 ];
@@ -286,6 +280,29 @@ export const proceedings: Publication[] = [
 
 export const patents: Publication[] = [
   {
+    authors: "G. Lubineau, H. A. Mahmoud, R. Tao, A. Wagih",
+    title:
+      "Thermoplastic Adhesive Tape with Tailored Defects for Improved Strength and Toughness and Their Processing Method",
+    venue:
+      "U.S. Patent Application Publication US 2026/0265579 A1 (Appl. No. 19/106,318) — September 10, 2026",
+    year: "2026",
+    doi: "https://patents.google.com/patent/US20260265579A1",
+    status: "patent",
+    image: "/images/pubs/toughening-thermoplastic-tapes.png",
+    imageFit: "contain",
+  },
+  {
+    authors: "A. M. Abdou, H. A. Mahmoud, M. A. Alrefae, G. Lubineau",
+    title:
+      "Underwater Laser-Written Multifunctional Graphenic Materials and Structures with Tunable Electrical and Wetting Properties",
+    venue:
+      "Provisional U.S. Application (Filed) — No. 64/195,560 — November 10, 2026",
+    year: "2026",
+    status: "patent",
+    image: "/images/pubs/underwater-lig-patent.png",
+    imageFit: "contain",
+  },
+  {
     authors: "Y. Shi, H. A. Mahmoud, G. Lubineau",
     title:
       "Embedded Passive Wireless Capacitive Sensing System and Method for Real-Time Curing Monitoring",
@@ -353,15 +370,6 @@ export const patents: Publication[] = [
     year: "2024",
     status: "patent",
     image: "/images/pubs/non-uniform-ide-capacitive.png",
-    imageFit: "contain",
-  },
-  {
-    authors: "A. Wagih, H. A. Mahmoud, R. Tao, G. Lubineau",
-    title: "Toughening Thermoplastic Adhesive Tapes using Tailored Defects",
-    venue: "Provisional U.S. Application (Filed)",
-    year: "2022",
-    status: "patent",
-    image: "/images/pubs/toughening-thermoplastic-tapes.png",
     imageFit: "contain",
   },
 ];

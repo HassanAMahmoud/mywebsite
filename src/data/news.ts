@@ -7,9 +7,25 @@ export type NewsItem = {
   image: string;
   body: string[];
   paperLink?: string;
+  /** Show only in the home carousel, not on the News page */
+  homeOnly?: boolean;
+  /** Optional link override (e.g. for home-only cards without a news page) */
+  href?: string;
 };
 
 export const newsItems: NewsItem[] = [
+  {
+    slug: "acs-ami-stent-2026",
+    date: "12/2026",
+    conference: "New paper in ACS Applied Materials & Interfaces",
+    location: "ACS Applied Materials & Interfaces",
+    image: "/images/pubs/arterial-pulsation-piezo-stent.jpg",
+    homeOnly: true,
+    href: "/publications",
+    body: [
+      "Our paper on an arterial pulsation–driven piezoelectric surface maintenance system for endovascular devices has been published in ACS Applied Materials & Interfaces.",
+    ],
+  },
   {
     slug: "ewshm-2026-toulouse",
     date: "14/07/2026",
@@ -228,6 +244,8 @@ export const newsItems: NewsItem[] = [
   },
 ];
 
+export const publicNewsItems = newsItems.filter((item) => !item.homeOnly);
+
 export function getNewsBySlug(slug: string): NewsItem | undefined {
-  return newsItems.find((item) => item.slug === slug);
+  return publicNewsItems.find((item) => item.slug === slug);
 }

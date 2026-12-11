@@ -47,19 +47,19 @@ export const teachingOrgs: TeachingOrg[] = [
             year: "2026",
           },
           {
-            student: "Yupeng Shi",
-            title:
-              "Printable Multifunctional Interface Enabling Wireless Self Diagnosis: A Pathway Toward Smart Structures",
-            venue: "Under review",
-            year: "2025",
-          },
-          {
             student: "Alaa Abdou",
             title:
               "Leveraging Process-Induced Electromechanical Anisotropy of Laser-Induced Graphene for One-shot Engraving of Highly Sensitive Strain Sensors",
             venue: "ACS Applied Nano Materials",
             year: "2026",
             href: "https://doi.org/10.1021/acsanm.5c05242",
+          },
+          {
+            student: "Alaa Abdou",
+            title:
+              "Underwater Laser-Written Multifunctional Graphenic Materials and Structures with Tunable Electrical and Wetting Properties",
+            venue: "Provisional U.S. Application (Filed) — No. 64/195,560",
+            year: "2026",
           },
         ],
       },

@@ -1,6 +1,14 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { profile } from "../data/profile";
+import { newsItems } from "../data/news";
+
+function newsYear(date: string): number {
+  const match = date.match(/(\d{4})\s*$/);
+  return match ? Number(match[1]) : 0;
+}
+
+const latestNews = newsItems.filter((item) => newsYear(item.date) >= 2025);
 
 const affiliations = [
   {
@@ -22,16 +30,91 @@ const affiliations = [
 ];
 ---
 
-<BaseLayout title={profile.name} showCover={true}>
-  <h1>About Me</h1>
-  <p>{profile.about}</p>
-  <p>My research interests include:</p>
-  <ul>
+<BaseLayout title={profile.name}>
+  <h1>About me</h1>
+  <p class="home-about">
+    Hello! I am Hassan A. Mahmoud, a Postdoctoral Fellow in the
+    {" "}
+    <a
+      href="https://composites.kaust.edu.sa/"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Mechanics of Composites for Energy and Mobility (MCEM) Lab
+    </a>
+    {" "}
+    at
+    {" "}
+    <a href="https://www.kaust.edu.sa/" target="_blank" rel="noopener noreferrer">
+      King Abdullah University of Science and Technology (KAUST)
+    </a>.
+    I received my PhD in Mechanical Engineering from KAUST (2025), and previously
+    earned my MSc (2021) and BSc (2017) in Mechanical Design and Production from
+    {" "}
+    <a href="https://cu.edu.eg/" target="_blank" rel="noopener noreferrer">
+      Cairo University, Faculty of Engineering
+    </a>.
+    My research develops physics-informed edge intelligence for structural health
+    monitoring—co-designing flexible wireless sensing, distributed edge computing,
+    and uncertainty-aware inference for smart structures.
+  </p>
+
+  <h2 class="home-interests-title">Research interests</h2>
+  <ul class="home-interests">
     {profile.interests.map((item) => <li>{item}</li>)}
   </ul>
 
-  <h2>My Bio</h2>
-  {profile.bio.split("\n\n").map((paragraph) => <p>{paragraph}</p>)}
+  <div class="home-news-header">
+    <h2>Latest News</h2>
+    <a class="home-news-all" href="/news">View all news →</a>
+  </div>
+
+  <div class="home-news-carousel" data-news-carousel>
+    <button
+      class="home-news-nav home-news-nav--prev"
+      type="button"
+      aria-label="Previous news"
+      data-news-prev
+    >
+      ‹
+    </button>
+
+    <div class="home-news-viewport">
+      <div class="home-news-track" data-news-track>
+        {
+          latestNews.map((item) => {
+            const href = item.href ?? `/news/${item.slug}`;
+            return (
+            <article class="home-news-card">
+              <a class="home-news-image" href={href}>
+                <img src={item.image} alt={item.conference} loading="lazy" />
+              </a>
+              <div class="home-news-body">
+                <p class="home-news-date">{item.date}</p>
+                <h3 class="home-news-title">
+                  <a href={href}>{item.conference}</a>
+                </h3>
+                <p class="home-news-excerpt">{item.body[0]}</p>
+                <a class="home-news-more" href={href}>
+                  Read more →
+                </a>
+              </div>
+            </article>
+            );
+          })
+        }
+      </div>
+    </div>
+
+    <button
+      class="home-news-nav home-news-nav--next"
+      type="button"
+      aria-label="Next news"
+      data-news-next
+    >
+      ›
+    </button>
+  </div>
 
   <div class="logo-row">
     {
@@ -48,5 +131,92 @@ const affiliations = [
       ))
     }
   </div>
-</BaseLayout>
 
+  <script>
+    function initNewsCarousel(root) {
+      const track = root.querySelector("[data-news-track]");
+      const prev = root.querySelector("[data-news-prev]");
+      const next = root.querySelector("[data-news-next]");
+      if (!track || !prev || !next) return;
+
+      const originals = [...track.children];
+      if (!originals.length) return;
+
+      // Duplicate cards for seamless infinite scroll (like mohamadraja.com).
+      originals.forEach((card) => track.appendChild(card.cloneNode(true)));
+
+      const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+
+      let pos = 0;
+      let paused = false;
+      let sliding = false;
+      let slideFrom = 0;
+      let slideTo = 0;
+      let slideStart = 0;
+      const autoSpd = reduceMotion ? 0 : 1.15;
+      const SLIDE_MS = 380;
+
+      function halfW() {
+        return track.scrollWidth / 2;
+      }
+
+      function normalize(x) {
+        const h = halfW();
+        if (!h) return x;
+        x = x % h;
+        return x < 0 ? x + h : x;
+      }
+
+      function ease(t) {
+        return t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t;
+      }
+
+      function cardStep() {
+        const gap = parseFloat(getComputedStyle(track).gap) || 24;
+        const first = track.children[0];
+        return (first?.offsetWidth || 360) + gap;
+      }
+
+      function tick(ts) {
+        if (sliding) {
+          const t = Math.min((ts - slideStart) / SLIDE_MS, 1);
+          pos = slideFrom + (slideTo - slideFrom) * ease(t);
+          if (t >= 1) {
+            pos = normalize(slideTo);
+            sliding = false;
+          }
+        } else if (!paused && autoSpd > 0) {
+          pos = normalize(pos + autoSpd);
+        }
+        track.style.transform = `translateX(-${pos}px)`;
+        requestAnimationFrame(tick);
+      }
+
+      function stepBy(dir) {
+        if (sliding) return;
+        const step = cardStep();
+        pos = normalize(pos);
+        if (dir < 0 && pos - step < 0) pos += halfW();
+        slideFrom = pos;
+        slideTo = slideFrom + dir * step;
+        slideStart = performance.now();
+        sliding = true;
+      }
+
+      prev.addEventListener("click", () => stepBy(-1));
+      next.addEventListener("click", () => stepBy(1));
+      root.addEventListener("mouseenter", () => {
+        paused = true;
+      });
+      root.addEventListener("mouseleave", () => {
+        paused = false;
+      });
+
+      requestAnimationFrame(tick);
+    }
+
+    document.querySelectorAll("[data-news-carousel]").forEach(initNewsCarousel);
+  </script>
+</BaseLayout>

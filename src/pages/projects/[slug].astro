@@ -1,12 +1,20 @@
 ---
-import { publishedProjects } from "../../data/projects";
+import {
+  publishedProjects,
+  researchSlugRedirects,
+} from "../../data/projects";
 
 export function getStaticPaths() {
-  return publishedProjects.map((project) => ({
+  const live = publishedProjects.map((project) => ({
     params: { slug: project.slug },
   }));
+  const redirects = Object.keys(researchSlugRedirects).map((slug) => ({
+    params: { slug },
+  }));
+  return [...live, ...redirects];
 }
 
 const { slug } = Astro.params;
-return Astro.redirect(`/research/${slug}`);
+const target = (slug && researchSlugRedirects[slug]) || slug;
+return Astro.redirect(`/research/${target}`);
 ---

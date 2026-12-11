@@ -6,7 +6,7 @@ export const profile = {
   location: "Thuwal, Saudi Arabia",
   address: "KAUST, Thuwal, Kingdom of Saudi Arabia",
   institution: "KAUST",
-  portrait: "/images/portrait.png",
+  portrait: "/images/portrait.jpg",
   cover: "/images/cover.png",
   email: "hassan.mahmoud@kaust.edu.sa",
   links: {
@@ -17,15 +17,15 @@ export const profile = {
     researchPdf: "/cv/Hassan-Mahmoud-Research-Work.pdf",
   },
   interests: [
-    "Flexible, printable, and wireless sensors for structural health monitoring",
-    "Smart materials and multifunctional sensing platforms",
-    "Event-driven sensing, edge AI, and low-power IoT systems",
-    "Wearable electronics and human–machine interfaces",
-    "Mechanics of composites, fracture, and bonded joints",
-    "Fabrication, characterization, and modeling of smart structures",
+    "Physics-informed edge intelligence for structural health monitoring",
+    "Intelligent wireless sensing with on-node learning and event-driven acquisition",
+    "Distributed, resource-aware edge computing for collaborative damage assessment",
+    "Physics-informed probabilistic inference, multimodal data fusion, and digital twins",
+    "Flexible, printable, and wireless sensors for composite structures",
+    "Mechanics of composites, bonded joints, and experimental characterization",
   ],
-  about: `Hello! I am Hassan A. Mahmoud, a Postdoctoral Fellow in the Mechanics of Composites for Energy and Mobility (MCEM) Lab at King Abdullah University of Science and Technology (KAUST). My research develops flexible, printable, and wireless sensors for structural health monitoring, together with event-driven edge-AI systems that make sensing more power efficient—bridging materials, device fabrication, and intelligent readout for smart composite structures.`,
-  bio: `I completed my PhD in Mechanical Engineering at KAUST (2025) with a dissertation on ultra-thin, wireless, and flexible sensors for smart structures. Before that, I earned my MSc (2021) and BSc (2017) in Mechanical Design and Production from Cairo University, Faculty of Engineering.
+  about: `Hello! I am Hassan A. Mahmoud, a Postdoctoral Fellow in the Mechanics of Composites for Energy and Mobility (MCEM) Lab at King Abdullah University of Science and Technology (KAUST). I received my PhD in Mechanical Engineering from KAUST (2025), and previously earned my MSc (2021) and BSc (2017) in Mechanical Design and Production from Cairo University, Faculty of Engineering. My research develops physics-informed edge intelligence for structural health monitoring—co-designing flexible wireless sensing, distributed edge computing, and uncertainty-aware inference for smart structures.`,
+  bio: `I completed my PhD in Mechanical Engineering at KAUST (2025). Before that, I earned my MSc (2021) and BSc (2017) in Mechanical Design and Production from Cairo University, Faculty of Engineering.
 
 My research spans ultrasensitive crack-based wireless strain sensors, printable and e-tattoo LC sensors for near-field interrogation, laser-induced graphene platforms for flexible temperature and strain sensing, and stretchable capacitive sensors for wearable human–machine interfaces. In parallel, I work on event-driven and edge-AI structural health monitoring—including semantic perception on Qualcomm platforms and hybrid ultra-low-power wake-up SHM nodes—and on geometry-driven strategies to enhance toughness in composite bonded joints.
 

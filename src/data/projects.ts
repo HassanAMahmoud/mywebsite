@@ -66,49 +66,111 @@ export type Project = {
 };
 
 export const projects: Project[] = [
-{
-    slug: "printable-e-tattoo-wireless-sensors",
-    title: "Printable and E-Tattoo Wireless Strain Sensors",
+  {
+    slug: "wireless-printable-sensing",
+    title: "Wireless and Printable Strain Sensing",
     summary:
-      "Printable and transferable e-tattoo wireless strain sensors that couple piezoresistive electrodes with LC resonance for highly sensitive near-field interrogation on composite structures.",
+      "Printable e-tattoo sensors, crack-based RFID strain gauges, and capacitive wireless sensing for composite structures and pipelines—spanning device physics to field-relevant SHM.",
     overview: [
-      "This research develops a family of printable and e-tattoo wireless strain sensors for structural health monitoring of composite structures. The two formats share the same sensing idea—strain-dependent electrode resistance that reshapes the capacitive/RF response—while spanning routes from fully printed patches to ultra-thin transferable tattoos.",
-      "At the device level, interdigitated electrodes are modeled as a distributed RC network. Under low resistivity the AC signal spans the full electrode length; as strain raises electrode resistance, voltage attenuates along the fingers and the effective sensing length shrinks. That mechanism appears experimentally as a strong, frequency-dependent shift in effective capacitance and, in wireless LC tags, as a clear resonance-frequency shift under near-field readout—unlike control devices built with only conductive electrodes.",
-      "Building on this principle, fully printable sensors enable highly sensitive wireless near-field interrogation, while e-tattoo variants are fabricated as ultra-thin, transferable films that conform to textured and curved composite surfaces. Frequency-modulated printed capacitive sensing further improves sensitivity and linearity. The devices have been integrated with flexible wireless readout electronics for real-time SHM demonstrations, and the printable-sensor work received the Best Poster Award at LOPEC 2024.",
+      "This theme brings together wireless and printable strain-sensing platforms for structural health monitoring. Across device formats—from ultra-thin e-tattoos to crack-based RFID tags and capacitive pipeline sensors—the shared goal is sensitive, low-overhead strain readout that works on composites and large infrastructure.",
+      "The projects below attack that goal from complementary angles: printable and transferable electrode architectures, metallic-film crack sensors for ultra-high sensitivity, and capacitive wireless sensing demonstrated on composite pipes with industrial partners.",
     ],
-    tags: ["Printed electronics", "E-tattoo", "NFC/RF", "Strain"],
+    tags: ["Wireless sensing", "Printed electronics", "E-tattoo", "RFID", "SHM"],
     link: "https://doi.org/10.1002/advs.202411346",
     image: "/images/projects/printable-e-tattoo-list.png",
     hideHero: true,
-    figures: [
+    tracks: [
       {
-        src: "/images/projects/printable-ide-mechanism.png",
-        caption:
-          "Interdigitated electrode capacitive sensing: lumped-element model and strain-dependent frequency response under low- and high-resistivity electrode conditions.",
+        title: "Printable and E-Tattoo Wireless Strain Sensors",
+        summary:
+          "Printable and transferable e-tattoo wireless strain sensors that couple piezoresistive electrodes with LC resonance for highly sensitive near-field interrogation on composite structures. Interdigitated electrodes are modeled as a distributed RC network: as strain raises electrode resistance, the effective sensing length shrinks and the capacitive/RF response shifts—appearing as a clear resonance-frequency change in wireless LC tags. Fully printable sensors enable near-field interrogation, while e-tattoo variants transfer onto textured and curved composites. Frequency-modulated printed capacitive sensing further improves sensitivity and linearity. The printable-sensor work received the Best Poster Award at LOPEC 2024.",
+        highlights: [
+          "Piezoresistive IDE electrodes that convert strain into a distributed RC / frequency-response change",
+          "Fully printable LC wireless strain sensors with sensitive near-field resonance readout",
+          "Ultra-thin e-tattoo formats transferable onto textured and curved composites",
+          "Best Poster Award, LOPEC 2024",
+        ],
+        figures: [
+          {
+            src: "/images/projects/printable-ide-mechanism.png",
+            caption:
+              "Interdigitated electrode capacitive sensing: lumped-element model and strain-dependent frequency response under low- and high-resistivity electrode conditions.",
+          },
+          {
+            src: "/images/projects/printable-wireless-lc-strain.png",
+            caption:
+              "Wireless LC strain sensor with piezoresistive IDE electrodes: near-field readout, resonance shift with strain, and comparison with conductive-electrode controls.",
+          },
+          {
+            src: "/images/projects/printable-e-tattoo-fabrication.png",
+            caption:
+              "Fabrication and transfer of ultra-thin e-tattoo sensors, with conformal integration on textured and curved composite surfaces.",
+          },
+        ],
       },
       {
-        src: "/images/projects/printable-wireless-lc-strain.png",
-        caption:
-          "Wireless LC strain sensor with piezoresistive IDE electrodes: near-field readout, resonance shift with strain, and comparison with conductive-electrode controls.",
+        title: "Ultrasensitive Wireless Crack-Based Strain Sensors",
+        summary:
+          "Crack-based metallic-film and RFID sensing architectures for ultra-sensitive, passive wireless strain measurement. Controlled cracking and fragmentation in thin metallic films turn small mechanical strains into large electrical changes, enabling high-sensitivity readout through RFID and related RF architectures without onboard batteries—suited to dense, low-power SHM across oil and gas assets, bridges, aerospace, and wind energy.",
+        highlights: [
+          "High-sensitivity RFID strain sensing for structural health monitoring",
+          "Optimization of metallic-film fragmentation for crack-based strain sensors",
+          "Passive wireless readout suitable for large-area SHM applications",
+        ],
+        figures: [
+          {
+            src: "/images/projects/crack-sensor-wireless.png",
+            caption:
+              "Wireless crack-based strain sensor architecture, sensing mechanism, and fabricated device.",
+          },
+          {
+            src: "/images/projects/crack-sensor-fragmentation.png",
+            caption:
+              "Metallic-film fragmentation design, strain response, and SEM characterization of Cr/Au crack patterns.",
+          },
+        ],
       },
       {
-        src: "/images/projects/printable-e-tattoo-fabrication.png",
-        caption:
-          "Fabrication and transfer of ultra-thin e-tattoo sensors, with conformal integration on textured and curved composite surfaces.",
+        title: "Wireless Sensing for Composite Pipelines",
+        summary:
+          "Capacitive wireless strain sensing for structural health monitoring of composite pipes, developed in collaboration with Saudi Aramco. The work bridges laboratory sensing platforms with field-relevant non-metallic pipeline applications, combining capacitive sensing with wireless interrogation suited to industrial SHM constraints. Presented at EWSHM 2026.",
+        highlights: [
+          "Capacitive wireless strain sensors for composite pipe SHM",
+          "Application-driven collaboration with Saudi Aramco",
+          "Presented at EWSHM 2026",
+        ],
+        collaborators: [
+          {
+            name: "ENERCOMP, KAUST, and Saudi Aramco",
+            logo: "/images/logos/enercomp-kaust-aramco.png",
+          },
+        ],
+        figures: [
+          {
+            src: "/images/projects/pipelines-capacitive-vs-gauge.png",
+            caption:
+              "Comparison of piezoresistive strain-gauge readout (low-level DC signal) with capacitive LC sensing (higher-voltage AC frequency readout and more consistent SNR).",
+          },
+          {
+            src: "/images/projects/pipelines-iot-architecture.png",
+            caption:
+              "IoT sensor and aggregator workflows for low-power measurement, peer-to-peer data transfer, and mobile or stationary aggregation on composite pipes.",
+          },
+          {
+            src: "/images/projects/pipelines-pipe-test-comparison.png",
+            caption:
+              "RTR pipe experiment with co-located capacitive strain sensor and reference strain gauge, and strain-time comparison under stepwise loading.",
+          },
+        ],
       },
     ],
     relatedDois: [
       "10.1002/advs.202411346",
       "10.1109/FLEPS61194.2024.10604024",
       "10.1016/j.sna.2026.118364",
-    ],
-    highlights: [
-      "Piezoresistive IDE electrodes that convert strain into a distributed RC / frequency-response change",
-      "Fully printable LC wireless strain sensors with sensitive near-field resonance readout",
-      "Ultra-thin e-tattoo formats transferable onto textured and curved composites",
-      "Frequency-modulated printed capacitive sensing for higher sensitivity and linearity",
-      "Flexible wireless readout demonstrated for real-time SHM",
-      "Best Poster Award, LOPEC 2024",
+      "10.1002/advs.202301807",
+      "10.1021/acsaelm.4c00819",
+      "https://www.ndt.net/search/docs.php?id=34073",
     ],
     awards: [
       {
@@ -129,9 +191,84 @@ export const projects: Project[] = [
         caption:
           "E-tattoo strain sensor integrated with a flexible wireless readout circuit for real-time structural health monitoring.",
       },
+      {
+        title: "Portable VNA Readout of a Flexible Crack-Based RFID Coil",
+        url: "/videos/crack-s1.mp4",
+        caption:
+          "Handheld S11 measurement of a flexible crack-based RFID coil sensor using a portable vector network analyzer.",
+      },
+      {
+        title: "Near-Field Interrogation of a Crack-Based Wireless Strain Sensor",
+        url: "/videos/video-crack-s2.mp4",
+        caption:
+          "Laboratory near-field probing of a crack-based wireless strain sensor with a vector network analyzer.",
+      },
     ],
   },
-{
+  {
+    slug: "lig-flexible-sensors",
+    title: "Laser-Induced Graphene Flexible Materials and Sensors",
+    summary:
+      "Laser-induced graphene platforms for flexible temperature and strain sensing, plus underwater laser writing of multifunctional graphenic materials with tunable electrical and wetting properties.",
+    overview: [
+      "This theme develops laser-induced graphene (LIG) as a multifunctional materials and sensing platform in which laser processing sets both microstructure and functional response.",
+      "One line of work uses processing to tune Seebeck contrast and electromechanical anisotropy for flexible temperature and strain sensors. A complementary line extends laser writing underwater, enabling multifunctional graphenic materials and structures with tunable electrical and wetting properties.",
+    ],
+    tags: ["LIG", "Temperature", "Strain", "Underwater processing"],
+    link: "https://doi.org/10.1021/acsaelm.5c00562",
+    image: "/images/projects/lig-flexible-sensors-list.png",
+    imagePosition: "center 42%",
+    hideHero: true,
+    tracks: [
+      {
+        title: "Flexible LIG Temperature and Strain Sensors",
+        summary:
+          "Processing parameters modulate the Seebeck coefficient of LIG for flexible thermoelectric temperature sensors, while process-induced electromechanical anisotropy enables highly sensitive piezoresistive strain sensors in a single laser-engraving step. Laser processing is used as a design tool—not only to write conductive graphene patterns, but to program thermoelectric and electromechanical performance.",
+        highlights: [
+          "Processing-tuned Seebeck contrast for flexible thermoelectric temperature sensors",
+          "Process-induced electromechanical anisotropy for highly sensitive LIG strain sensors",
+          "One-shot laser engraving without multistep lithography",
+        ],
+        figures: [
+          {
+            src: "/images/projects/lig-flexible-sensors.png",
+            caption:
+              "Flexible LIG thermoelectric temperature sensor: device photograph, Seebeck-based operating schematic, and temperature-response characterization.",
+          },
+          {
+            src: "/images/pubs/anisotropy-lig-strain.png",
+            caption:
+              "Process-induced electromechanical anisotropy in LIG for one-shot engraving of highly sensitive strain sensors.",
+          },
+        ],
+      },
+      {
+        title: "Underwater Laser-Written Graphenic Materials",
+        summary:
+          "Underwater laser writing of multifunctional graphenic materials and structures with tunable electrical and wetting properties. The process forms laser-induced graphene on polyimide while submerged, using localized laser-driven bubble formation to create a controlled reaction environment beneath the water surface. Captured in a provisional U.S. patent application (2026).",
+        highlights: [
+          "Underwater CO₂-laser writing of LIG on polyimide",
+          "Tunable electrical and wetting properties of graphenic structures",
+          "Provisional U.S. patent application filed (2026)",
+        ],
+        figures: [
+          {
+            src: "/images/pubs/underwater-lig-patent.png",
+            caption:
+              "Underwater LIG process: submerged polyimide under distilled water and close-up of laser-channel / bubble-assisted UW-LIG formation.",
+          },
+        ],
+      },
+    ],
+    relatedDois: [
+      "10.1021/acsaelm.5c00562",
+      "10.1021/acsanm.5c05242",
+      "Underwater Laser-Written Multifunctional Graphenic Materials and Structures with Tunable Electrical and Wetting Properties",
+    ],
+    awards: [],
+    videos: [],
+  },
+  {
     slug: "event-driven-edge-ai-shm",
     title: "Event-Driven and Edge AI for Structural Health Monitoring",
     summary:
@@ -218,149 +355,7 @@ export const projects: Project[] = [
       },
     ],
   },
-{
-    slug: "wireless-sensing-composite-pipelines",
-    title: "Wireless Sensing for Composite Pipelines",
-    hidden: true,
-    summary:
-      "Capacitive wireless strain sensing for structural health monitoring of composite pipes, developed in collaboration with Saudi Aramco.",
-    overview: [
-      "This research focuses on wireless strain sensing for composite pipeline structures, targeting practical structural health monitoring in energy infrastructure.",
-      "In collaboration with Saudi Aramco, capacitive wireless strain sensors are developed and demonstrated for monitoring composite pipes—bridging laboratory sensing platforms with field-relevant non-metallic pipeline applications.",
-      "The work supports denser, lower-overhead monitoring of composite piping systems by combining capacitive sensing with wireless interrogation suited to industrial SHM constraints.",
-    ],
-    tags: ["SHM", "Composite pipes", "Wireless sensing", "Aramco"],
-    link: "https://www.ndt.net/search/docs.php?id=34073",
-    image: "/images/projects/composite-pipelines-list.png",
-    imageFit: "contain",
-    hideHero: true,
-    figures: [
-      {
-        src: "/images/projects/pipelines-capacitive-vs-gauge.png",
-        caption:
-          "Comparison of piezoresistive strain-gauge readout (low-level DC signal) with capacitive LC sensing (higher-voltage AC frequency readout and more consistent SNR).",
-      },
-      {
-        src: "/images/projects/pipelines-iot-architecture.png",
-        caption:
-          "IoT sensor and aggregator workflows for low-power measurement, peer-to-peer data transfer, and mobile or stationary aggregation on composite pipes.",
-      },
-      {
-        src: "/images/projects/pipelines-pipe-test-comparison.png",
-        caption:
-          "RTR pipe experiment with co-located capacitive strain sensor and reference strain gauge, and strain-time comparison under stepwise loading.",
-      },
-    ],
-    relatedDois: ["https://www.ndt.net/search/docs.php?id=34073"],
-    highlights: [
-      "Capacitive wireless strain sensors for composite pipe SHM",
-      "Application-driven collaboration with Saudi Aramco",
-      "Wireless interrogation tailored to non-metallic pipeline monitoring",
-      "Presented at EWSHM 2026",
-    ],
-    collaborators: [
-      {
-        name: "ENERCOMP, KAUST, and Saudi Aramco",
-        logo: "/images/logos/enercomp-kaust-aramco.png",
-      },
-    ],
-    awards: [],
-    videos: [],
-  },
-{
-    slug: "wireless-crack-strain-sensors",
-    title: "Ultrasensitive Wireless Crack-Based Strain Sensors",
-    summary:
-      "Crack-based metallic-film and RFID sensing architectures for ultra-sensitive, passive wireless strain measurement in structural health monitoring and related applications.",
-    overview: [
-      "This research develops ultrasensitive wireless strain sensors that exploit controlled cracking and fragmentation in thin metallic films.",
-      "By tuning film fragmentation, small mechanical strains produce large changes in electrical response, enabling high-sensitivity readout through RFID and related radiofrequency architectures without onboard batteries.",
-      "These passive wireless sensors are suited to structural health monitoring of large infrastructure and composite structures, where dense, low-power sensing is needed across applications such as oil and gas assets, bridges, aerospace, and wind energy.",
-    ],
-    tags: ["RFID", "Crack sensors", "SHM", "Wireless"],
-    link: "https://doi.org/10.1002/advs.202301807",
-    image: "/images/projects/wireless-crack-strain-sensors.png",
-    imageFit: "contain",
-    figures: [
-      {
-        src: "/images/projects/crack-sensor-wireless.png",
-        caption:
-          "Wireless crack-based strain sensor architecture, sensing mechanism, and fabricated device.",
-      },
-      {
-        src: "/images/projects/crack-sensor-fragmentation.png",
-        caption:
-          "Metallic-film fragmentation design, strain response, and SEM characterization of Cr/Au crack patterns.",
-      },
-    ],
-    relatedDois: [
-      "10.1002/advs.202301807",
-      "10.1021/acsaelm.4c00819",
-    ],
-    highlights: [
-      "High-sensitivity RFID strain sensing for structural health monitoring",
-      "Optimization of metallic-film fragmentation for cracked-based strain sensors",
-      "Passive wireless readout suitable for large-area SHM applications",
-    ],
-    awards: [],
-    videos: [
-      {
-        title: "Portable VNA Readout of a Flexible Crack-Based RFID Coil",
-        url: "/videos/crack-s1.mp4",
-        caption:
-          "Handheld S11 measurement of a flexible crack-based RFID coil sensor using a portable vector network analyzer.",
-      },
-      {
-        title: "Near-Field Interrogation of a Crack-Based Wireless Strain Sensor",
-        url: "/videos/video-crack-s2.mp4",
-        caption:
-          "Laboratory near-field probing of a crack-based wireless strain sensor with a vector network analyzer.",
-      },
-    ],
-  },
-{
-    slug: "lig-flexible-sensors",
-    title: "Laser-Induced Graphene Flexible Sensors",
-    summary:
-      "Laser-induced graphene platforms for flexible temperature and strain sensing, using processing to tune Seebeck contrast and electromechanical anisotropy.",
-    overview: [
-      "This research develops laser-induced graphene (LIG) as a multifunctional flexible sensing platform in which laser processing sets both the microstructure and the functional response. The same one-shot engraving route supports thermoelectric temperature sensing and highly sensitive strain sensing.",
-      "For temperature sensing, processing parameters are used to modulate the Seebeck coefficient of LIG, creating controlled thermoelectric contrast in flexible U-shaped devices. The resulting sensors convert temperature gradients into measurable voltage, enabling lightweight, conformal thermal monitoring without complex multilayer thermoelectric stacks.",
-      "For strain sensing, process-induced electromechanical anisotropy in LIG is leveraged to fabricate highly sensitive piezoresistive sensors in a single laser-engraving step. Aligning the sensing path with the process-defined anisotropy amplifies the resistance change under deformation, yielding sensitive strain readout from a simple, scalable LIG pattern.",
-      "Together, these two lines of work show how laser processing can be used as a design tool—not only to write conductive graphene patterns, but to program thermoelectric and electromechanical performance for flexible sensing applications.",
-    ],
-    tags: ["LIG", "Temperature", "Strain", "Flexible electronics"],
-    link: "https://doi.org/10.1021/acsaelm.5c00562",
-    image: "/images/projects/lig-flexible-sensors-list.png",
-    imagePosition: "center 42%",
-    hideHero: true,
-    figures: [
-      {
-        src: "/images/projects/lig-flexible-sensors.png",
-        caption:
-          "Flexible LIG thermoelectric temperature sensor: device photograph, Seebeck-based operating schematic, and temperature-response characterization.",
-      },
-      {
-        src: "/images/pubs/anisotropy-lig-strain.png",
-        caption:
-          "Process-induced electromechanical anisotropy in LIG for one-shot engraving of highly sensitive strain sensors.",
-      },
-    ],
-    relatedDois: [
-      "10.1021/acsaelm.5c00562",
-      "10.1021/acsanm.5c05242",
-    ],
-    highlights: [
-      "Processing-tuned Seebeck contrast in LIG for flexible thermoelectric temperature sensors",
-      "U-shaped LIG thermocouples that convert temperature gradients into voltage",
-      "Process-induced electromechanical anisotropy for highly sensitive LIG strain sensors",
-      "One-shot laser engraving of patterned strain sensors without multistep lithography",
-      "Laser processing used as a design tool linking microstructure to sensing performance",
-    ],
-    awards: [],
-    videos: [],
-  },
-{
+  {
     slug: "wearable-hmi-sensing",
     title: "Wearable and Human–Machine Interface Sensing",
     summary:
@@ -396,7 +391,31 @@ export const projects: Project[] = [
       },
     ],
   },
-{
+  {
+    slug: "biomedical-endovascular-devices",
+    title: "Biomedical and Endovascular Devices",
+    summary:
+      "Arterial pulsation–driven thin piezoelectric layers that generate anti-thrombotic surface charge on stents and other endovascular devices—without batteries or active electronics.",
+    overview: [
+      "This theme covers biomedical device research at the interface of mechanics, materials, and implantable systems. The current focus is an in-situ surface maintenance approach for endovascular devices that uses arterial pulsation to power a thin piezoelectric layer.",
+      "As the vessel wall deforms with each heartbeat, the piezoelectric coating converts mechanical strain into a localized surface potential that helps reduce thrombotic deposition. The concept was demonstrated on stent-like platforms without bulky batteries or complex onboard electronics, in collaboration with the University of Pittsburgh and KAUST (ACS Applied Materials & Interfaces, accepted, in press, 2026).",
+    ],
+    tags: ["Biomedical", "Piezoelectric", "Stent", "Hemocompatibility"],
+    image: "/images/pubs/arterial-pulsation-piezo-stent.jpg",
+    imageFit: "contain",
+    relatedDois: [
+      "Arterial Pulsation Driven In-Situ Surface Maintenance System Using Thin Piezoelectric Layer to Reduce Thrombotic Deposition in Endovascular Devices",
+    ],
+    highlights: [
+      "Thin piezoelectric coating that harvests arterial pulsation for surface charging",
+      "Battery-free anti-thrombotic surface maintenance on endovascular devices",
+      "Stent-integrated demonstration of reduced thrombotic deposition",
+      "Collaboration with University of Pittsburgh and KAUST",
+    ],
+    awards: [],
+    videos: [],
+  },
+  {
     slug: "composite-joint-toughness",
     title: "Composite Joint Toughness Enhancement",
     summary:
@@ -444,10 +463,18 @@ export const projects: Project[] = [
     awards: [],
     videos: [],
   },
-]
+];
 
 export const publishedProjects = projects.filter((project) => !project.hidden);
 
 export function getProjectBySlug(slug: string): Project | undefined {
   return publishedProjects.find((project) => project.slug === slug);
 }
+
+/** Old research slugs → new theme slug (for redirects) */
+export const researchSlugRedirects: Record<string, string> = {
+  "printable-e-tattoo-wireless-sensors": "wireless-printable-sensing",
+  "wireless-sensing-composite-pipelines": "wireless-printable-sensing",
+  "wireless-crack-strain-sensors": "wireless-printable-sensing",
+  "piezoelectric-endovascular-stent": "biomedical-endovascular-devices",
+};

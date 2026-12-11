@@ -1,7 +1,11 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { profile } from "../../data/profile";
-import { publishedProjects, getProjectBySlug } from "../../data/projects";
+import {
+  publishedProjects,
+  getProjectBySlug,
+  researchSlugRedirects,
+} from "../../data/projects";
 import {
   journalPublications,
   proceedings,
@@ -13,12 +17,21 @@ import {
 import { formatAuthorsHtml } from "../../utils/formatAuthors";
 
 export function getStaticPaths() {
-  return publishedProjects.map((project) => ({
+  const live = publishedProjects.map((project) => ({
     params: { slug: project.slug },
   }));
+  const redirects = Object.keys(researchSlugRedirects).map((slug) => ({
+    params: { slug },
+  }));
+  return [...live, ...redirects];
 }
 
 const { slug } = Astro.params;
+
+if (slug && researchSlugRedirects[slug]) {
+  return Astro.redirect(`/research/${researchSlugRedirects[slug]}`, 301);
+}
+
 const project = getProjectBySlug(slug!);
 
 if (!project) {

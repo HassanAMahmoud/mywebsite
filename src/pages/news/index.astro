@@ -1,14 +1,14 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { profile } from "../../data/profile";
-import { newsItems } from "../../data/news";
+import { publicNewsItems } from "../../data/news";
 ---
 
 <BaseLayout title={`News - ${profile.name}`} description="News and updates.">
   <h1>News</h1>
   <div class="news-list">
     {
-      newsItems.map((item) => (
+      publicNewsItems.map((item) => (
         <article class="news-card">
           <div class="news-card-image">
             <img src={item.image} alt={item.conference} loading="lazy" />
