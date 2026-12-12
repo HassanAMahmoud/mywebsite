@@ -5,6 +5,8 @@ export type NewsItem = {
   location: string;
   talkTitle?: string;
   image: string;
+  /** Show the full news image without cropping */
+  imageFit?: "contain";
   body: string[];
   paperLink?: string;
   /** Show only in the home carousel, not on the News page */
@@ -19,9 +21,10 @@ export const newsItems: NewsItem[] = [
     date: "12/2026",
     conference: "New paper in ACS Applied Materials & Interfaces",
     location: "ACS Applied Materials & Interfaces",
-    image: "/images/pubs/arterial-pulsation-piezo-stent.jpg",
+    image: "/images/news/acs-ami-stent-2026.jpg",
+    imageFit: "contain",
     homeOnly: true,
-    href: "/publications",
+    href: "https://doi.org/10.1021/acsami.6c22431",
     body: [
       "Our paper on an arterial pulsation–driven piezoelectric surface maintenance system for endovascular devices has been published in ACS Applied Materials & Interfaces.",
     ],

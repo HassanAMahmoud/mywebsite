@@ -398,7 +398,7 @@ export const projects: Project[] = [
       "Arterial pulsation–driven thin piezoelectric layers that generate anti-thrombotic surface charge on stents and other endovascular devices—without batteries or active electronics.",
     overview: [
       "This theme covers biomedical device research at the interface of mechanics, materials, and implantable systems. The current focus is an in-situ surface maintenance approach for endovascular devices that uses arterial pulsation to power a thin piezoelectric layer.",
-      "As the vessel wall deforms with each heartbeat, the piezoelectric coating converts mechanical strain into a localized surface potential that helps reduce thrombotic deposition. The concept was demonstrated on stent-like platforms without bulky batteries or complex onboard electronics, in collaboration with the University of Pittsburgh and KAUST (ACS Applied Materials & Interfaces, accepted, in press, 2026).",
+      "As the vessel wall deforms with each heartbeat, the piezoelectric coating converts mechanical strain into a localized surface potential that helps reduce thrombotic deposition. The concept was demonstrated on stent-like platforms without bulky batteries or complex onboard electronics, in collaboration with the University of Pittsburgh and KAUST (ACS Applied Materials & Interfaces, 2026).",
     ],
     tags: ["Biomedical", "Piezoelectric", "Stent", "Hemocompatibility"],
     image: "/images/pubs/arterial-pulsation-piezo-stent.jpg",

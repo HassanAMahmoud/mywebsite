@@ -30,8 +30,9 @@ export const journalPublications: Publication[] = [
       "M. S. Ibrahim, S. Ye, H. A. Mahmoud, H. B. Seresht, M. Y. Bayoumy, G. Lubineau, W. R. Wagner, Y. Chun",
     title:
       "Arterial Pulsation Driven In-Situ Surface Maintenance System Using Thin Piezoelectric Layer to Reduce Thrombotic Deposition in Endovascular Devices",
-    venue: "ACS Applied Materials & Interfaces (accepted, in press)",
+    venue: "ACS Applied Materials & Interfaces",
     year: "2026",
+    doi: "https://doi.org/10.1021/acsami.6c22431",
     status: "published",
     image: "/images/pubs/arterial-pulsation-piezo-stent.jpg",
   },
@@ -325,7 +326,7 @@ export const patents: Publication[] = [
     authors: "H. A. Mahmoud, N. Jaber, G. Lubineau",
     title:
       "Seismic Sensors Employing Electric Fields for Detecting Low Frequency Vibrations",
-    venue: "Provisional U.S. Application (Filed)",
+    venue: "Patent Application (Filed) — Docket No. SA 61314",
     year: "2025",
     status: "patent",
     image: "/images/pubs/wireless-capacitive-low-freq-vibrations.png",

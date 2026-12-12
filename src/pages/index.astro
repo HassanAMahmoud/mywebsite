@@ -86,7 +86,13 @@ const affiliations = [
             const href = item.href ?? `/news/${item.slug}`;
             return (
             <article class="home-news-card">
-              <a class="home-news-image" href={href}>
+              <a
+                class:list={[
+                  "home-news-image",
+                  item.imageFit === "contain" && "home-news-image--contain",
+                ]}
+                href={href}
+              >
                 <img src={item.image} alt={item.conference} loading="lazy" />
               </a>
               <div class="home-news-body">

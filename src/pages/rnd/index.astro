@@ -6,83 +6,165 @@ import { rndProjects } from "../../data/rnd";
 
 <BaseLayout
   title={`R&D - ${profile.name}`}
-  description="Applied research and development in renewable energy systems and composite manufacturing."
+  description="Applied R&D projects in wearable sensing, renewable energy systems, and composite manufacturing."
 >
   <header class="rnd-intro">
     <h1>R&D</h1>
     <p>
-      Applied projects in renewable energy and composite manufacturing—from
-      analysis and layup design to shop-floor fabrication and field testing.
+      Not every project ends up in a journal, but some are too interesting not to
+      share. This collection covers applied explorations in wearable sensing,
+      renewable energy, and composite manufacturing—from analysis and prototyping
+      to shop-floor fabrication and field testing.
     </p>
   </header>
 
-  <div class="rnd-projects">
+  <div class="rnd-list">
     {
-      rndProjects.map((project, index) => (
-        <article
-          class:list={["rnd-project", index % 2 === 1 && "rnd-project--alt"]}
-          id={project.slug}
-        >
-          <figure class="rnd-hero">
-            <img
-              src={project.image}
-              alt={project.title}
-              loading={index === 0 ? "eager" : "lazy"}
-              style={
-                project.imagePosition
-                  ? `object-position: ${project.imagePosition}`
-                  : undefined
-              }
-            />
-          </figure>
-
-          <div class="rnd-body">
-            <p class="rnd-meta">
-              {[project.year, project.org].filter(Boolean).join(" · ")}
-            </p>
-            <h2>{project.title}</h2>
-            <p class="rnd-summary">{project.summary}</p>
-
-            {project.highlights && project.highlights.length > 0 && (
-              <ul class="rnd-highlights">
-                {project.highlights.map((item) => (
-                  <li>{item}</li>
-                ))}
-              </ul>
-            )}
-
-            {project.process && project.process.length > 0 && (
-              <div
-                class:list={[
-                  "rnd-process",
-                  project.process.length >= 3 && "rnd-process--triple",
-                ]}
-              >
-                {project.process.map((figure) => (
-                  <figure>
-                    <div class="rnd-process-frame">
-                      <img
-                        src={figure.src}
-                        alt={figure.caption ?? project.title}
-                        loading="lazy"
-                      />
-                    </div>
-                    {figure.caption && <figcaption>{figure.caption}</figcaption>}
-                  </figure>
-                ))}
+      rndProjects.map((project) => (
+        <article class="rnd-card" id={project.slug}>
+          <div class="rnd-card-text">
+            <div class="rnd-card-topline">
+              {project.badge && (
+                <span class="rnd-badge">{project.badge}</span>
+              )}
+              {project.year && (
+                <span class="rnd-year">{project.year}</span>
+              )}
+            </div>
+            <h2 class="rnd-card-title">{project.title}</h2>
+            {project.tools.length > 0 && (
+              <div class="rnd-tools">
+                <span class="rnd-tools-label">Tools:</span>
+                <div class="rnd-tool-list">
+                  {project.tools.map((tool) => (
+                    <span class="rnd-tool">{tool}</span>
+                  ))}
+                </div>
               </div>
             )}
-
-            {project.tags && project.tags.length > 0 && (
-              <div class="tags">
-                {project.tags.map((tag) => (
-                  <span class="tag">{tag}</span>
-                ))}
-              </div>
+            <p class="rnd-card-body">{project.body}</p>
+            {project.award && (
+              <p class="rnd-award">{project.award}</p>
             )}
           </div>
+
+          {project.images.length > 0 ? (
+            <div class="rnd-carousel" data-rnd-carousel>
+              <div class="rnd-carousel-frame">
+                {project.images.map((image, i) => (
+                  <figure
+                    class:list={["rnd-slide", i === 0 && "is-active"]}
+                    data-rnd-slide
+                  >
+                    <img
+                      src={image.src}
+                      alt={image.caption ?? project.title}
+                      loading="lazy"
+                    />
+                  </figure>
+                ))}
+                {project.images.length > 1 && (
+                  <>
+                    <button
+                      class="rnd-carousel-btn rnd-carousel-btn--prev"
+                      type="button"
+                      aria-label="Previous image"
+                      data-rnd-prev
+                    >
+                      ‹
+                    </button>
+                    <button
+                      class="rnd-carousel-btn rnd-carousel-btn--next"
+                      type="button"
+                      aria-label="Next image"
+                      data-rnd-next
+                    >
+                      ›
+                    </button>
+                  </>
+                )}
+              </div>
+              {project.images.length > 1 && (
+                <div class="rnd-dots" data-rnd-dots>
+                  {project.images.map((_, i) => (
+                    <button
+                      class:list={["rnd-dot", i === 0 && "is-active"]}
+                      type="button"
+                      aria-label={`Show image ${i + 1}`}
+                      data-rnd-dot={i}
+                    />
+                  ))}
+                </div>
+              )}
+            </div>
+          ) : (
+            <div class="rnd-carousel rnd-carousel--empty" aria-hidden="true" />
+          )}
+
+          {project.videos && project.videos.length > 0 && (
+            <div class="rnd-videos">
+              {project.videos.map((video) => (
+                <figure class="rnd-video">
+                  <video
+                    controls
+                    preload="metadata"
+                    playsinline
+                    poster={video.poster}
+                  >
+                    <source src={video.src} type="video/mp4" />
+                    Your browser does not support the video tag.
+                  </video>
+                  <figcaption>
+                    <strong>{video.title}</strong>
+                    {video.caption && <span>{video.caption}</span>}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          )}
         </article>
       ))
     }
   </div>
+
+  <script>
+    function initRndCarousel(root) {
+      const slides = [...root.querySelectorAll("[data-rnd-slide]")];
+      const dots = [...root.querySelectorAll("[data-rnd-dot]")];
+      const prev = root.querySelector("[data-rnd-prev]");
+      const next = root.querySelector("[data-rnd-next]");
+      if (slides.length < 2) return;
+
+      let index = 0;
+
+      function show(i) {
+        index = (i + slides.length) % slides.length;
+        slides.forEach((slide, n) => {
+          slide.classList.toggle("is-active", n === index);
+        });
+        dots.forEach((dot, n) => {
+          dot.classList.toggle("is-active", n === index);
+        });
+      }
+
+      prev?.addEventListener("click", () => show(index - 1));
+      next?.addEventListener("click", () => show(index + 1));
+      dots.forEach((dot) => {
+        dot.addEventListener("click", () => {
+          const n = Number(dot.getAttribute("data-rnd-dot"));
+          if (!Number.isNaN(n)) show(n);
+        });
+      });
+    }
+
+    document.querySelectorAll("[data-rnd-carousel]").forEach(initRndCarousel);
+
+    document.querySelectorAll(".rnd-video video").forEach((player) => {
+      player.addEventListener("play", () => {
+        document.querySelectorAll(".rnd-video video").forEach((other) => {
+          if (other !== player) other.pause();
+        });
+      });
+    });
+  </script>
 </BaseLayout>
